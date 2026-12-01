@@ -1,0 +1,92 @@
+# CJ-01 · Lab 1 · The destination: the /api contract ShopCentral Core serves by CJ-20.
+#
+# Every stage of the pathway serves these same paths, methods and response shapes, so one storefront runs on
+# every stage. Read this file top to bottom; each block says which session builds it. Today only the first
+# request answers (after Lab 6). The facilitator runs the requests against the finished backend.
+#
+# IntelliJ IDEA: click the green arrow beside a request. VS Code: install "REST Client", then "Send Request".
+
+@host = http://localhost:8080
+@store = shopcentral-in
+@product = cotton-kurta
+@orderNumber = SC-000123
+
+# ─── The shop ──────────────────────────────────────────────────────────────────────────────────────────────
+
+### CJ-01 · The shop's currencies, languages and countries
+GET {{host}}/api/project
+
+### CJ-02 · The stores: one per market, each with its languages, countries and channels
+GET {{host}}/api/stores
+
+### CJ-02 · One store by key. An unknown key is a 404 problem detail.
+GET {{host}}/api/stores/{{store}}
+
+### CJ-03 · The active store, the price context (currency, country, channel, customer group)
+GET {{host}}/api/store-context?store={{store}}
+
+### CJ-03 · CJ-11 · The price context, including limited-time prices
+GET {{host}}/api/price-context?store={{store}}
+
+# ─── The catalogue ─────────────────────────────────────────────────────────────────────────────────────────
+
+### CJ-05 · CJ-06 · Products, paged and sorted
+GET {{host}}/api/products?page=0&size=12&sort=price,asc
+
+### CJ-05 · One product by key. CJ-04 makes the unknown key a 404 problem detail.
+GET {{host}}/api/products/{{product}}
+
+### CJ-06 · By slug in a locale, the variants, and a bundle's parts
+GET {{host}}/api/products/by-slug/cotton-kurta?locale=en-IN
+
+### CJ-09 · Text search
+GET {{host}}/api/products/search?q=kurta
+
+### CJ-09 · CJ-10 · The listing page: cards, facets with counts, and filters
+GET {{host}}/api/plp?category=men&filter=colour:indigo
+
+### CJ-10 · Facet counts on their own
+GET {{host}}/api/products/facets?category=men
+
+# ─── Cart, session and account ─────────────────────────────────────────────────────────────────────────────
+
+### CJ-07 · Create a cart for the session
+POST {{host}}/api/cart?store=shopcentral-in&currency=INR&country=IN
+
+### CJ-07 · The shopper's session: cart, customer and recently viewed products
+GET {{host}}/api/session
+
+### CJ-14 · Sign up. CJ-14 also adds login with cart merge, password reset and the account.
+POST {{host}}/api/customers/signup
+Content-Type: application/json
+
+{ "email": "asha@example.com", "password": "correct-horse-battery", "firstName": "Asha" }
+
+# ─── Checkout and orders ───────────────────────────────────────────────────────────────────────────────────
+
+### CJ-15 · Is the cart ready: address, shipping, e-mail and stock
+GET {{host}}/api/checkout/readiness
+
+### CJ-15 · CJ-19 · Place the order; from CJ-19 it pays with Razorpay in test mode
+POST {{host}}/api/checkout/session
+Content-Type: application/json
+
+{}
+
+### CJ-15 · The shopper's orders, and one order with its states
+GET {{host}}/api/orders
+
+### CJ-18 · The order timeline, fed by the event outbox
+GET {{host}}/api/orders/{{orderNumber}}/timeline
+
+# ─── Operations ────────────────────────────────────────────────────────────────────────────────────────────
+
+### CJ-12 · CJ-17 · Import a price file as a background job
+POST {{host}}/api/import/prices
+Content-Type: text/csv
+
+sku,currencyCode,centAmount,country
+KURTA-COT-IND-M,INR,154900,
+
+### CJ-20 · Liveness and readiness, for the load balancer
+GET {{host}}/health

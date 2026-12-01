@@ -1,0 +1,6 @@
+# The trainer owns everything, so every pull request asks for the trainer's review, and the trainer's approval is
+# the one that counts for merging. Peer reviews are still required by the batch's rules (README, "Reviews").
+#
+# Replace suhvishalp with the trainer's GitHub username (and add a co-trainer if there is one)
+# before the first pull request; GitHub shows an error on this file until then.
+*       @suhvishalp

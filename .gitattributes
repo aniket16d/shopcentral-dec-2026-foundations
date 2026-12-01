@@ -1,0 +1,5 @@
+# Keep the Maven wrapper runnable on the Linux build machine even when it is committed from Windows.
+* text=auto
+mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf

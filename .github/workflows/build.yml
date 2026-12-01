@@ -1,0 +1,61 @@
+# The one check every pull request needs: the build the session guides run, on Java 17.
+#
+# The job is called "build". The team merges a pull request only when this check is green.
+# It runs on every pull request, including those from forks (read-only token, no secrets needed), on every push
+# to main, and by hand from the Actions tab.
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its older run; runs on main are never cancelled.
+concurrency:
+  group: build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      # A stage repository is created before its code arrives; until then there is nothing to build.
+      - name: Set up JDK 17 (Temurin) with a Maven cache
+        if: hashFiles('pom.xml') != ''
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # From CJ-13 the starter has a compose.yaml and the tests need PostgreSQL with its test database.
+      # Before CJ-13 there is no compose.yaml and this step is skipped.
+      - name: Start PostgreSQL (from CJ-13)
+        if: hashFiles('compose.yaml') != '' && hashFiles('pom.xml') != ''
+        run: docker compose up -d --wait
+
+      - name: Build and test
+        if: hashFiles('pom.xml') != ''
+        run: |
+          chmod +x mvnw
+          ./mvnw -B verify
+
+      - name: Keep the test reports of a failed build
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            target/surefire-reports/
+            target/failsafe-reports/
+          if-no-files-found: ignore
+          retention-days: 7

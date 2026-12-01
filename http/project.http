@@ -1,0 +1,18 @@
+# CJ-01 · the first route. Run the server first:  ./mvnw -q compile exec:java
+# IntelliJ IDEA: click the green arrow beside a request. VS Code: install "REST Client", then "Send Request".
+
+@host = http://localhost:8080
+
+### The shop's currencies, languages and countries. Expect 200 and application/json.
+GET {{host}}/api/project
+Accept: application/json
+
+### A route that does not exist. Expect 404 and application/problem+json.
+GET {{host}}/api/nothing-here
+Accept: application/json
+
+### The right path with the wrong method. Expect 405 and an Allow header.
+POST {{host}}/api/project
+Content-Type: application/json
+
+{}

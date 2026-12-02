@@ -1,4 +1,55 @@
-# ShopCentral · batch of December 2026 · sessions 1 to 8, free and public
+<p align="center">
+  <a href="https://github.com/deesha-tech/shopcentral-dec-2026-foundations/releases/tag/showcase"><img src="docs/media/shopcentral-cover.jpg" alt="Java Product Engineering: build a real e-commerce platform. Deesha Tech Academy" width="100%"></a>
+</p>
+
+<h1 align="center">ShopCentral · Java Product Engineering Pathway</h1>
+
+<p align="center">
+  <b>Don't build another to-do app. Build a real e-commerce platform, the way product teams do.</b><br>
+  Plain Java 17 → Spring Boot → microservices → Next.js storefront → Docker &amp; Kubernetes → AWS.
+</p>
+
+<p align="center">
+  <a href="https://github.com/deesha-tech/shopcentral-dec-2026-foundations/releases/tag/showcase"><b>▶ Watch the 3-minute tour</b></a> ·
+  <a href="SETUP.md"><b>Set up your machine</b></a> ·
+  <a href="https://www.deeshatechacademy.com/?utm_source=github&utm_medium=readme&utm_campaign=java-pathway"><b>Deesha Tech Academy</b></a>
+</p>
+
+---
+
+## Inside ShopCentral
+
+<p align="center">
+  <a href="https://github.com/deesha-tech/shopcentral-dec-2026-foundations/releases/tag/showcase"><img src="docs/media/shopcentral-tour.gif" alt="A tour of ShopCentral: the numbers, the architecture and one order through the whole system" width="720"></a>
+</p>
+
+ShopCentral is a multi-category online shop (fashion, electronics, home, grocery and books) that sells in India, the
+UK and Germany. You build its backend from the first line of Java, one session at a time, with every test
+green, and the same storefront runs on it at every stage.
+
+<p align="center">
+  <img src="docs/media/storefront-home.jpg" alt="The ShopCentral storefront home page" width="720">
+</p>
+
+| Stage | What you build | |
+|---|---|---|
+| 1 · Core | The backend in **plain Java 17**: value objects, collections, streams, concurrency, JDBC on PostgreSQL, your own HTTP layer | Built ✓ 1,045 tests |
+| 2 · API | The same product on **Spring Boot 4**: REST, Spring Data JPA, Spring Security with JWT and Keycloak | Built ✓ 1,597 tests |
+| 3 · Services | **Eight microservices**, a database each, behind Spring Cloud Gateway; Kafka events and search | Built through MS-06 ✓ 1,783 tests |
+| 4 · Storefront | The **Next.js** storefront on your own API | Built ✓ |
+| 5 · Production | Docker, Kubernetes, observability, Vault | Planned: built together in the course |
+| 6 · Cloud | **AWS** with Terraform and CI/CD from GitHub Actions | Planned: built together in the course |
+
+**How you learn:** every session is a real problem, the Java idea that solves it, live coding together, and a
+test that proves it. Every change goes through a ticket, a branch, a pull request, a review and a green build,
+like on a product team.
+
+**Join the pathway:** the first eight sessions are free and public, right here. The full pathway, with the
+private stage repositories, mentoring and reviews, is at [Deesha Tech Academy](https://www.deeshatechacademy.com/?utm_source=github&utm_medium=readme&utm_campaign=java-pathway).
+
+---
+
+## This repository: batch of December 2026, sessions 1 to 8
 
 This is the team repository of the December 2026 batch of the **ShopCentral Full-Stack Java Engineering
 Pathway**. It holds one thing: the ShopCentral backend as this batch builds it, session by session, the way a

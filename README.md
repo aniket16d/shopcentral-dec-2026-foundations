@@ -34,6 +34,7 @@ history. A private repository is opened to you by invitation when you join its s
 | Path | What it is | Who changes it |
 |---|---|---|
 | `pom.xml`, `mvnw`, `.mvn/`, `src/`, `http/` | The backend: the course starter of the current session, grown live, lab by lab | The trainer, live; you, through homework |
+| `SETUP.md` | Set up your machine: Git, Java 17, an editor, and the first build | The trainer |
 | `participants/` | One file per participant, written in your first pull request | You, your own file only |
 | `docs/review-checklist.md` | What a reviewer checks, and how to write a review comment | The trainer |
 | `.github/` | Ticket templates, the pull-request template, the build, the code owners | The trainer |
@@ -145,7 +146,7 @@ If `merge --ff-only` refuses, you committed on `main` by mistake. Move the work 
 
 ## First time here?
 
-1. Do the checks in your onboarding note (GitHub account, Git, Java 17) before the first session.
+1. Set up your machine with [`SETUP.md`](SETUP.md) before the first session: a checklist, about 30 minutes.
 2. Read [`CONTRIBUTING.md`](CONTRIBUTING.md): your first pull request, step by step, in the browser or on the
    command line.
 3. Open your participant-file pull request (CJ-01 homework 1). It is the first thing that lands in this

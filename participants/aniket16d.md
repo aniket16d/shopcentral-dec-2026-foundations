@@ -1,6 +1,6 @@
 # Your Name (@your-github-username)
 
-- **Where I work or study:**
-- **What I did before this course:**
-- **What I want from this course:**
+- **I work at TCS:**
+- **I have learnt basic Java ,Spring Boot and Angular**
+- **I want to have a strong handson on backend services**
 - **A product I would like ShopCentral to sell:**

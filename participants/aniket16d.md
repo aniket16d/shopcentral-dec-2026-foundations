@@ -1,6 +1,6 @@
-# Your Name (@aniket16d)
+# Aniket Abhishek(@aniket16d)
 
-- **I work at TCS:**
-- **I have learnt basic Java ,Spring Boot and Angular**
-- **I want to have a strong handson on backend services**
-- **A product I would like ShopCentral to sell:**
+- **Where I work or study:** TCS
+- **What I did before this course:** Basic Java, Spring Boot and Angular
+- **What I want from this course:** To have a strong hands-on experience building backend services
+- **A product I would like ShopCentral to sell:** Laptops

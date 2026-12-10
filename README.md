@@ -44,12 +44,12 @@ green, and the same storefront runs on it at every stage.
 test that proves it. Every change goes through a ticket, a branch, a pull request, a review and a green build,
 like on a product team.
 
-**Join the pathway:** the first eight sessions are free and public, right here. The full pathway, with the
+**Join the pathway:** the first sessions (CJ-01 to CJ-04) are free and public, right here. The full pathway, with the
 private stage repositories, mentoring and reviews, is at [Deesha Tech Academy](https://www.deeshatechacademy.com/?utm_source=github&utm_medium=readme&utm_campaign=java-pathway).
 
 ---
 
-## This repository: batch of December 2026, sessions 1 to 8
+## This repository: batch of December 2026, sessions 1 to 4
 
 This is the team repository of the December 2026 batch of the **ShopCentral Full-Stack Java Engineering
 Pathway**. It holds one thing: the ShopCentral backend as this batch builds it, session by session, the way a
@@ -67,8 +67,8 @@ The pathway is split across repositories, so each participant has the ones they 
 
 | Repository | Sessions | Access |
 |---|---|---|
-| [`shopcentral-dec-2026-foundations`](https://github.com/deesha-tech/shopcentral-dec-2026-foundations) | CJ-01 to CJ-08: the first eight sessions | Public |
-| `shopcentral-dec-2026-core` | Stage 1, ShopCentral Core: CJ-09 to CJ-20 | Private, participants of Stage 1 |
+| [`shopcentral-dec-2026-foundations`](https://github.com/deesha-tech/shopcentral-dec-2026-foundations) | CJ-01 to CJ-04: the first sessions, open to everyone | Public |
+| `shopcentral-dec-2026-core` | Stage 1, ShopCentral Core: CJ-04 to CJ-20 (CJ-04 is in both) | Private, participants of Stage 1 |
 | `shopcentral-dec-2026-api` | Stage 2, ShopCentral API | Private, participants of Stage 2 |
 | `shopcentral-dec-2026-services` | Stage 3, ShopCentral Services | Private, participants of Stage 3 |
 | `shopcentral-dec-2026-storefront` | Stage 4, ShopCentral Storefront | Private, participants of Stage 4 |
@@ -202,6 +202,9 @@ If `merge --ff-only` refuses, you committed on `main` by mistake. Move the work 
    command line.
 3. Open your participant-file pull request (CJ-01 homework 1). It is the first thing that lands in this
    repository with your name on it.
+4. For every code homework, follow [`docs/homework-step-by-step.md`](docs/homework-step-by-step.md): fork, pull,
+   branch, code, commit, push to your fork, pull request. Keep [`docs/daily-commands.md`](docs/daily-commands.md)
+   open for the commands of every class.
 
 ## Build it yourself
 
